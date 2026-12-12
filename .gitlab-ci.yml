@@ -1,0 +1,13 @@
+image: python:3.12-slim
+
+stages:
+  - deploy
+
+pages:
+  stage: deploy
+  script:
+    - python scripts/build_pages.py --output-dir public
+  pages:
+    publish: public
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'

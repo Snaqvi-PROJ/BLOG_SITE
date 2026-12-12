@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: commonplace-api
+    runtime: python
+    plan: starter
+    region: oregon
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m flask --app app init-db && gunicorn --bind 0.0.0.0:$PORT 'app:create_app()'
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: commonplace-db
+          property: connectionString
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: SESSION_COOKIE_SECURE
+        value: "true"
+
+databases:
+  - name: commonplace-db
+    databaseName: commonplace
+    user: commonplace
+    plan: basic-256mb
+    region: oregon

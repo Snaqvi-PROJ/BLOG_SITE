@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Manage accounts · Commonplace{% endblock %}
+{% block content %}
+<section class="editor">
+  <p class="eyebrow">Administrator</p>
+  <h1>Manage accounts.</h1>
+  <p class="muted">Disable or enable accounts and reset passwords after verifying each request.</p>
+  <ul class="account-list">
+    {% for user in users %}
+      <li>
+        <div>
+          <strong>{{ user.email }}</strong>
+          <span>{{ "Enabled" if user.is_active else "Disabled" }}</span>
+        </div>
+        <a href="{{ url_for('auth.admin_reset_password', user_id=user.id) }}">Reset password</a>
+        {% if user.email == config.get("ADMIN_EMAIL") %}
+          <span>Configured administrator</span>
+        {% else %}
+          <form method="post" action="{{ url_for('auth.toggle_user', user_id=user.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="button button-secondary" type="submit">
+              {{ "Disable" if user.is_active else "Enable" }}
+            </button>
+          </form>
+        {% endif %}
+      </li>
+    {% else %}
+      <li>No accounts found.</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Not your story · Commonplace{% endblock %}
+{% block content %}
+<section class="empty-state error-page">
+  <p class="eyebrow">403 · Not your story</p>
+  <h1>You can read this one, but only its author can make changes.</h1>
+  <a class="read-link" href="{{ url_for('blog.index') }}">Back to all stories <span aria-hidden="true">→</span></a>
+</section>
+{% endblock %}

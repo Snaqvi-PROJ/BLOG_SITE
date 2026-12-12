@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Story not found · Commonplace{% endblock %}
+{% block content %}
+<section class="empty-state error-page">
+  <p class="eyebrow">404 · Page not found</p>
+  <h1>Looks like this story wandered off.</h1>
+  <a class="read-link" href="{{ url_for('blog.index') }}">Back to all stories <span aria-hidden="true">→</span></a>
+</section>
+{% endblock %}

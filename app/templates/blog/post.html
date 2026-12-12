@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} · Commonplace{% endblock %}
+{% block content %}
+<article class="article">
+  <a class="back-link" href="{{ site_url('blog.index') }}">← All stories</a>
+  <p class="eyebrow">A story from the community</p>
+  <h1>{{ post.title }}</h1>
+  <p class="article-meta">By {{ post.author.email }} <span aria-hidden="true">·</span> {{ post.created_at.strftime("%B %-d, %Y") }}</p>
+  <div class="article-body">{{ post.body }}</div>
+  {% if current_user.is_authenticated and current_user.id == post.author_id %}
+    <div class="article-actions">
+      <a class="button button-secondary" href="{{ url_for('blog.edit_post', post_id=post.id) }}">Edit story</a>
+      <form method="post" action="{{ url_for('blog.delete_post', post_id=post.id) }}" onsubmit="return confirm('Delete this story? This cannot be undone.');">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="button button-danger" type="submit">Delete</button>
+      </form>
+    </div>
+  {% endif %}
+</article>
+{% endblock %}

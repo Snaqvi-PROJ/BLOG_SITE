@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Log in · Commonplace{% endblock %}
+{% block content %}
+<section class="form-card">
+  <p class="eyebrow">Welcome back</p>
+  <h1>Pick up where you left off.</h1>
+  <form method="post">
+    {{ form.hidden_tag() }}
+    <div class="field">
+      {{ form.email.label }}
+      {{ form.email(autocomplete="email", type="email", required=true) }}
+      {% for error in form.email.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+    </div>
+    <div class="field">
+      {{ form.password.label }}
+      {{ form.password(autocomplete="current-password", required=true) }}
+      {% for error in form.password.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+    </div>
+    {{ form.submit(class_="button button-primary") }}
+  </form>
+  <p class="form-switch">Forgot your password? Contact the site administrator to verify your identity and request a reset.</p>
+  <p class="form-switch">New here? <a href="{{ url_for('auth.register') }}">Create an account</a></p>
+</section>
+{% endblock %}

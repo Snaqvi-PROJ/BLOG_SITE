@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }} · Commonplace{% endblock %}
+{% block content %}
+<section class="editor">
+  <a class="back-link" href="{{ url_for('blog.index') }}">← Back to stories</a>
+  <p class="eyebrow">Your words, your space</p>
+  <h1>{{ heading }}</h1>
+  <p class="muted">Take your time. A good story starts wherever you are.</p>
+  <form method="post">
+    {{ form.hidden_tag() }}
+    <div class="field">
+      {{ form.title.label }}
+      {{ form.title(placeholder="Give your story a title", maxlength="160", required=true) }}
+      {% for error in form.title.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+    </div>
+    <div class="field">
+      {{ form.body.label }}
+      {{ form.body(placeholder="What would you like to share?", rows="14", maxlength="20000", required=true) }}
+      {% for error in form.body.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+    </div>
+    {{ form.submit(class_="button button-primary") }}
+  </form>
+</section>
+{% endblock %}

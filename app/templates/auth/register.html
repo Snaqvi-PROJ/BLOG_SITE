@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Create account · Commonplace{% endblock %}
+{% block content %}
+<section class="form-card">
+  <p class="eyebrow">Make yourself at home</p>
+  <h1>Join the conversation.</h1>
+  <p class="muted">Create an account to share your own stories.</p>
+  <form method="post">
+    {{ form.hidden_tag() }}
+    <div class="field">
+      {{ form.email.label }}
+      {{ form.email(autocomplete="email", type="email", required=true) }}
+      {% for error in form.email.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+    </div>
+    <div class="field">
+      {{ form.password.label }}
+      {{ form.password(autocomplete="new-password", required=true) }}
+      <small>Use at least 10 characters.</small>
+      {% for error in form.password.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+    </div>
+    <div class="field">
+      {{ form.confirm_password.label }}
+      {{ form.confirm_password(autocomplete="new-password", required=true) }}
+      {% for error in form.confirm_password.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+    </div>
+    {{ form.submit(class_="button button-primary") }}
+  </form>
+  <p class="form-switch">Already a member? <a href="{{ url_for('auth.login') }}">Log in</a></p>
+</section>
+{% endblock %}
