@@ -55,7 +55,7 @@ The create command prompts for a password without echoing it. Public registratio
 Pages only serves static files, so the complete application runs as a static JavaScript frontend plus the Flask JSON API and PostgreSQL database on Render. Accounts, login, password changes, post ownership, admin password resets, and enable/disable controls are handled by the API; no user or post data is stored in the Pages site.
 
 1. Deploy the backend and database from `render.yaml`. Set `ADMIN_EMAIL` and `CORS_ALLOWED_ORIGINS` when Render prompts for them. The CORS origins should be the exact origins of the GitHub Pages and GitLab Pages sites, comma-separated.
-2. The GitHub Actions workflow uses `https://commonplace-api.onrender.com` by default. If Render gives your service a different URL, configure the `API_BASE_URL` repository variable with only that backend origin. For GitLab Pages, configure the same value as a CI/CD variable.
+2. Set the GitHub Actions repository variable `API_BASE_URL` to the actual HTTPS origin of the deployed Render API (for example, `https://your-service.onrender.com`, without `/api/v1`). For GitLab Pages, configure the same value as a CI/CD variable. The GitHub workflow checks the API health endpoint and Pages CORS permission before publishing.
 3. Under repository **Settings → Pages → Build and deployment**, select **GitHub Actions** as the source. Do not select deployment from a branch; that can publish repository files such as this README instead of the built frontend. The workflow deploys on pushes to `main`. GitLab Pages deploys on the default branch.
 4. Create the administrator account in the Render shell with `python -m flask --app app create-admin` after setting `ADMIN_EMAIL`. The CLI prompts for a private password.
 
